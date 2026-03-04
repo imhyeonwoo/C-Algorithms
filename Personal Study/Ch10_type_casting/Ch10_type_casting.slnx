@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Ch10_type_casting/Ch10_type_casting.vcxproj" Id="a1be8e97-f2a4-488f-8a91-94c24b9f5f43" />
+</Solution>
