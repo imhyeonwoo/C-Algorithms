@@ -45,25 +45,19 @@
   </details>
 
 ### Day 3 (26.03.05)
-- [ ] <11-1. 배열, 상수>
-- [ ] 1차원 배열 문제 2개
+- [x] <11-1. 배열, 상수>
+- [x] 1차원 배열 문제 2개
   <details>
     <summary><b><span style="font-size: 0.9em"> Ch11-1 문제 목록 </span></b></summary>
 
-    - [ ] 문제 1
-    - [ ] 문제 2
+    - [x] 문제 1
+    - [x] 문제 2
+    - [ ] 소수 찾기 예제 나중에 해보기
 
   </details>
 
 ### Day 3 (26.03.05)
-- [ ] <11-2. 고차원 배열>
-- [ ] 2차원 배열 문제 1개
-  <details>
-    <summary><b><span style="font-size: 0.9em"> Ch11-2 문제 목록 </span></b></summary>
-
-    - [ ] 문제 1
-
-  </details>
+- [x] <11-2. 고차원 배열>
 
 ### Day 4 (26.03.06)
 - [ ] <13-1. 함수>

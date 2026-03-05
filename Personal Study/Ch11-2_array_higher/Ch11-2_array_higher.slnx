@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Ch11-2_array_higher/Ch11-2_array_higher.vcxproj" />
+</Solution>
