@@ -34,12 +34,42 @@ int sum(int n) {
 }
 
 /* 문제4: 소수의 개수 찾는 함수 */
-// 소수 판별 함수
-int is_prime(int n) {
-
+// 소수 판별 함수 (매개변수 num이 소수인지 판별)
+int is_prime(int num) {
+	if (num < 2)
+		return 0;
+	for (int i = 2; i < num; i++) {
+		if (num % i == 0)
+			return 0;
+	}
+	return 1;
 }
-int find_prime(int n) {
+// 1부터 n까지의 소수의 개수를 구하는 함수
+int count_prime(int n) {
+	int count = 0;
+	for (int i = 1; i <= n; i++) {
+		if (is_prime(i) == 1)
+			count++;
+	}
+	return count;
+}
 
+/* 문제5 : 특정한 수 N 을 입력받아서 N 을 소인수분해한 결과가 출력 */
+/*
+- 2부터 시작해서 나눌 수 있으면 계속 나누기 : n % i == 0 -> n = n / i
+- 나눌 수 없으면 다음 숫자로
+- n이 1이 될 때까지 반복
+*/
+void factorize(int n) {
+	for (int i = 2; i <= n; i++) {
+		while (n % i == 0) {
+			printf("%d", i);
+			n = n / i;
+
+			if (n != 1)
+				printf(" x ");
+		}
+	}
 }
 
 int main(void) {
@@ -59,11 +89,19 @@ int main(void) {
 	printf("Answer for the magic box2 = %d \n", magicbox2(3));
 	printf("Answer for the magic box3 = %d \n", magicbox3(5));
 
-	// 문제 3
+	// 문제 3 : 1 부터 n 까지의 합을 구하는 함수를
 	int n;
 	printf("Enter n : ");
 	scanf("%d", &n);
-	printf("Summation from 1 to n = %d \n", sum(n));
+	printf("Summation from 1 to %d : %d \n", n, sum(n));
+
+	// 문제 4 : N 값을 입력 받아서 1 부터 N 까지의 소수의 개수를 출력
+	printf("Number of prime numbers between 1 to %d : %d \n", n, count_prime(n));
+
+	// 문제 5 : N 값을 입력 받아서 소인수분해 결과 출력
+	printf("Factorize Result of %d : ", n);
+	factorize(n);
+	printf("\n");
 
 	return 0;
 }
