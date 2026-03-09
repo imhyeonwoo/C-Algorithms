@@ -155,3 +155,4 @@ int main(void) {
     return 0;
 }
 ```
+- 1번 방식에 비해 2번 방식 : How many operations are significantly reduced?

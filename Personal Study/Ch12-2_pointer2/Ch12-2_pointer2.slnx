@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Ch12-2_pointer2/Ch12-2_pointer2.vcxproj" />
+</Solution>
