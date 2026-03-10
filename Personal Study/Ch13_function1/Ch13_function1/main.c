@@ -72,6 +72,13 @@ void factorize(int n) {
 	}
 }
 
+/* 문제6 : int function(int *arg) 와 같은 함수가 무엇을 뜻하는지 생각해보기 */
+// int형 변수 arg의 주소를 입력으로
+int function(int* arg) {
+	// 예시 : 변수 값 일기
+	return *arg + 10;
+}
+
 int main(void) {
 	printf("Call a function : ");
 	print_hello();
@@ -101,7 +108,19 @@ int main(void) {
 	// 문제 5 : N 값을 입력 받아서 소인수분해 결과 출력
 	printf("Factorize Result of %d : ", n);
 	factorize(n);
-	printf("\n");
+	printf("\n\n");
+
+	// 문제 6
+	int x = 5;
+	int* px;
+	px = &x;
+
+	printf("value of x : %d \n", x);						// 일반 변수 x의 값
+	printf("value of *px : %d \n", *px);					// 포인터 px가 가리키는 값 -> x
+	printf("value of px : %p \n", px);						// 포인터 px에 저장된 주소 -> &x
+	printf("value of (x + 10) : %d \n", x + 10);			// x 값에 10을 더한 결과
+	printf("value of function(&x) : %d \n", function(&x));  // x의 주소 전달 (직접 주소 전달)
+	printf("value of function(px) : %d \n", function(px));  // px에 저장된 주소 전달 (간접 전달)
 
 	return 0;
 }
