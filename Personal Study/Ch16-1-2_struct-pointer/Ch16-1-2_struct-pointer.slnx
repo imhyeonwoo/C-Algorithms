@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Ch16-1-2_struct-pointer/Ch16-1-2_struct-pointer.vcxproj" />
+</Solution>
