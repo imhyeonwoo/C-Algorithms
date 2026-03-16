@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Ch16-3_struct_union_enum/Ch16-3_struct_union_enum.vcxproj" />
+</Solution>
