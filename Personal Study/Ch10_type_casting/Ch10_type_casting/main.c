@@ -39,7 +39,8 @@ int main() {
 	scanf("%f", &input);
 
 	int output;
-	// output = 100 * (input - (int)input);
+	// output = 100 * (input - (int)input);	
+	// 100 곱하고 소수점 버리기 -> 100으로 나눈 나머지
 	output = (int)(100 * input) % 100;
 	printf("output : %d \n", output);
 
