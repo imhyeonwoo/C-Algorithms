@@ -1,7 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
-#define MAX 20	// 10으로 하면 hanoi tower height 3 넘어가면 stack 크기 부족
+#define MAX 10	// 10으로 하면 hanoi tower height 3 넘어가면 stack 크기 부족
 
 int stack[MAX];
 int top;
@@ -15,16 +15,48 @@ int is_stack_empty();
 void nr_hanoi(int n, int from, int by, int to);
 
 void main() {
+	/*
+	1. Push 3, 6, 9, 1, 6, 3 and print top -> bottom (DONE)
+	2. Conduct pop and print top -> bottom	(DONE)
+	3. Push 4, 8, 7, 2, 0, 5, 8, 1, ... => what would happen? : Stack Overflow	(DONE)
+	4. Initialize your stack <=> top을 -1로랑 같은 의미	(DONE)
+	5. Conduct pop => what would happen? : Stack Underflow
+	*/
 	init_stack();
-	//push(3);
-	//push(6);
+	push(3); push(6); push(9); push(1); push(6); push(3);
+	// printf("%d\n", top);
+	for (int i = top; i >= 0; i--) {
+		printf("%d\n", stack[i]);
+	}
+	printf("\n");
 
-	//for (int i = 0; i <= top; i++) {
+	pop();
+	for (int i = top; i >= 0; i--) {
+		printf("%d\n", stack[i]);
+	}
+
+	// 현재 Stack 현황 : top->bottom : 6 1 9 6 3 -> 5칸 남음
+	push(4); push(8); push(7); push(2); push(0); 
+	// 여기서부터 Stack Overflow 예정 (확인을 위해 push는 함)
+	push(5); push(8); push(1);
+	for (int i = top; i >= 0; i--) {
+		printf("%d\n", stack[i]);
+	}
+
+	//init_stack();
+	top = -1;	// functions same as init_stack()
+	//for (int i = top; i >= 0; i--) {
 	//	printf("%d\n", stack[i]);
 	//}
+	
+	pop();	// Since top == -1, Stack Underflow will occur!
+	printf("\n");
+
 
 	/* Hanoi Tower Example */
-	printf("If you want to quit, input '-1'");
+	printf("Hanoi Tower Example\n");
+	init_stack();
+	printf("\nIf you want to quit, input '-1'");
 	int height;
 
 	while (1) {
@@ -41,6 +73,7 @@ void main() {
 /* Function Implementations */
 void init_stack(void) {
 	top = -1;
+	printf("Stack Initialized!\n");
 }
 
 int push(int t) {
