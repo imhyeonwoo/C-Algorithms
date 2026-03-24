@@ -27,12 +27,12 @@ int main(void) {
 	int V, E;
 
 	// Adjacency Matrix
-	//input_adjmatrix(GM, &V, &E);
-	//print_adjmatrix(GM, V);
+	input_adjmatrix(GM, &V, &E);
+	print_adjmatrix(GM, V);
 
 	// Adjacency List
-	input_adjlist(GL, &V, &E);
-	print_adjlist(GL, V);
+	//input_adjlist(GL, &V, &E);
+	//print_adjlist(GL, V);
 
 	return 0;
 }
@@ -75,12 +75,12 @@ void print_adjmatrix(int a[][MAX_NODE], int V) {
 	int i, j;
 
 	for(i = 0; i < V; i++)
-		printf("%c ", int2name(i));
+		printf("%3c", int2name(i));
 	
 	printf("\n");
 
 	for(i = 0; i < V; i++) {
-		printf("%3d", int2name(i));
+		printf("%c", int2name(i));
 		for(j = 0; j < V; j++)
 			printf("%3d", a[i][j]);
 		printf("\n");
@@ -120,10 +120,10 @@ void print_adjlist(node *a[], int V) {
 
 	printf("\n");
 	for (i = 0; i < V; i++) {
-		printf("%3d", int2name(i));
+		printf("%3c", int2name(i));
 		// 해당 방에서 끝까지(즉, NULL 만날 때까지) 돌기
 		while (a[i] != NULL) {
-			printf("%3d", int2name(a[i]->vertex));
+			printf("%3c", int2name(a[i]->vertex));
 			a[i] = a[i]->next;
 		}
 		printf("\n");
