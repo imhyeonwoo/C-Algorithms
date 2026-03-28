@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Lecture3_Maze/Lecture3_Maze.vcxproj" />
+  <Project Path="Lecture3_Maze/Lecture3_Maze.vcxproj" Id="b52e4d9f-e54c-48cd-a290-8ca26ddde750" />
 </Solution>
