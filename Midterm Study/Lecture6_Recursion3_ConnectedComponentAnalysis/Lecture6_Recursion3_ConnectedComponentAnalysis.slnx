@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture6_Recursion3_ConnectedComponentAnalysis/Lecture6_Recursion3_ConnectedComponentAnalysis.vcxproj" />
+</Solution>
