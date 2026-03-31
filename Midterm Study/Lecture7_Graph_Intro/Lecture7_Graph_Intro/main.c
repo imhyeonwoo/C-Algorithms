@@ -117,16 +117,31 @@ void input_adjlist(node *a[], int *V, int *E) {
 	}
 }
 
+//void print_adjlist(node *a[], int V) {
+//	int i, j;
+//
+//	printf("\n");
+//	for (i = 0; i < V; i++) {
+//		printf("%3c", int2name(i));
+//		// 해당 방에서 끝까지(즉, NULL 만날 때까지) 돌기
+//		while (a[i] != NULL) {
+//			printf("%3c", int2name(a[i]->vertex));
+//			a[i] = a[i]->next;
+//		}
+//		printf("\n");
+//	}
+//}
 void print_adjlist(node *a[], int V) {
-	int i, j;
+	int i;
+	node *temp;
 
 	printf("\n");
 	for (i = 0; i < V; i++) {
 		printf("%3c", int2name(i));
-		// 해당 방에서 끝까지(즉, NULL 만날 때까지) 돌기
-		while (a[i] != NULL) {
-			printf("%3c", int2name(a[i]->vertex));
-			a[i] = a[i]->next;
+		temp = a[i];
+		while (temp != NULL) {
+			printf("%3c", int2name(temp->vertex));
+			temp = temp->next;
 		}
 		printf("\n");
 	}
