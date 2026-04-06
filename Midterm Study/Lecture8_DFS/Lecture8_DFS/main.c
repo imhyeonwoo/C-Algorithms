@@ -47,7 +47,8 @@ int main(void) {
 	print_adjmatrix(GM, V);
 
 	/* Traverse the Given Graph */
-	DFS_adjmatrix(GM, V);
+	//DFS_adjmatrix(GM, V);
+	nrDFS_adjmatrix(GM, V);
 
 	return 0;
 }
@@ -146,7 +147,8 @@ void print_adjmatrix(int a[][MAX_NODE], int V) {
 }
 
 void visit(int i) {
-	printf("%d ", i);
+	//printf("%d ", i);
+	printf("%3c ", int2name(i));
 }
 
 void DFS_recur_matrix(int a[][MAX_NODE], int V, int i){
@@ -166,4 +168,28 @@ void DFS_adjmatrix(int a[][MAX_NODE], int V) {
 	for (i = 0; i < V; i++) check[i] = 0;
 	for (i = 0; i < V; i++)
 		if (check[i] == 0) DFS_recur_matrix(a, V, i);
+}
+
+void nrDFS_adjmatrix(int a[][MAX_NODE], int V) {
+	init_stack();
+	for (int i = 0; i < V; i++) check[i] = 0;
+
+	for (int i = 0; i < V; i++) {
+		if (check[i] == 0) {
+			push(i);
+			check[i] = 1;
+			while (!is_stack_empty()) {
+				i = pop();
+				visit(i);
+				for (int j = 0; j < V; j++) {
+					if (a[i][j] != 0) {
+						if (check[j] == 0) {
+							push(j);
+							check[j] = 1;
+						}
+					}
+				}
+			}
+		}
+	}
 }
