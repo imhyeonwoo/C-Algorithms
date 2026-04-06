@@ -411,6 +411,21 @@ a[x] = t;
 t -> [1 | NULL]
 GL[0] -> [1 | NULL]
 ```
+#### malloc
+```c
+t = (node *)malloc(sizeof(node));
+```
+- 의미:
+    - `node` 구조체 1개 크기만큼 메모리 할당
+    - 그 메모리의 시작 주소를 받아옴
+    - 그 주소를 `t`에 저장
+
+- `sizeof(node)` : `node` 구조체의 크기(byte)를 구함
+- `malloc(sizeof(node))` : 그 크기만큼 메모리 동적으로 할당
+    - 반환값은 **"새 메모리의 주소"**
+    - 타입은 원래 `void *`
+- `(node *)` : `malloc`이 준 주소를 **type casting**
+
 
 ---
 
