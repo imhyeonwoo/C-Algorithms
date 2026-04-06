@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Lecture7_Graph_Review/Lecture7_Graph_Review.vcxproj" />
+  <Project Path="Lecture7_Graph_Review/Lecture7_Graph_Review.vcxproj" Id="46e9890a-1dc2-44d8-b537-98d08dba93eb" />
 </Solution>

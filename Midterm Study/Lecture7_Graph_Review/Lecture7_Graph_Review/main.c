@@ -18,8 +18,8 @@ node *GL[MAX_NODE];
 /* Function Prototyped */
 int name2int(char c);
 char int2name(int i);
-void input_adjmatrix(int *a[][MAX_NODE], int *V, int *E);
-void print_adjmatrix(int *a[][MAX_NODE], int V);
+void input_adjmatrix(int a[][MAX_NODE], int *V, int *E);
+void print_adjmatrix(int a[][MAX_NODE], int V);
 void input_adjlist(node *a[], int *V, int *E);
 void print_adjlist(node *a[], int V);
 
@@ -44,7 +44,7 @@ char int2name(int i) {
 	return i + 'A';
 }
 
-void input_adjmatrix(int *a[][MAX_NODE], int *V, int *E) {
+void input_adjmatrix(int a[][MAX_NODE], int *V, int *E) {
 	char vertex[3];
 	printf("Input Number of Nodes & Edges : ");
 	scanf("%d %d", V, E);
@@ -77,7 +77,7 @@ void input_adjmatrix(int *a[][MAX_NODE], int *V, int *E) {
 	}
 }
 
-void print_adjmatrix(int *a[][MAX_NODE], int V) {
+void print_adjmatrix(int a[][MAX_NODE], int V) {
 	for (int i = 0; i < V; i++)
 		printf("%3c", int2name(i));
 
