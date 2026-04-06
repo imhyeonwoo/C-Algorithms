@@ -22,7 +22,7 @@ node *GL[MAX_NODE];
 
 /* Function Prototypes */
 void init_stack();
-int push(int t);
+void push(int t);
 int pop();
 void print_stack();
 int is_stack_empty();
@@ -33,9 +33,11 @@ void print_adjmatrix(int a[][MAX_NODE], int V);
 void visit(int i);
 void DFS_recur_matrix(int a[][MAX_NODE], int V, int i);
 void DFS_adjmatrix(int a[][MAX_NODE], int V);
-/* 여기서부터 다시 해야됨 */
 void nrDFS_adjmatrix(int a[][MAX_NODE], int V);
+void input_adjlist(node *a[], int *V, int *E);
+void print_adjlist(node *a[], int V);
 void DFS_recur_list(node *a[], int V, int i);
+void DFS_adjlist(node *a[], int V);
 void nrDFS_adjlist(node *a[], int V);
 
 /* Main Function */
@@ -43,12 +45,19 @@ int main(void) {
 	int V, E;
 
 	/* For Adjacency Matrix */
-	input_adjmatrix(GM, &V, &E);
-	print_adjmatrix(GM, V);
+	//input_adjmatrix(GM, &V, &E);
+	//print_adjmatrix(GM, V);
 
 	/* Traverse the Given Graph */
 	//DFS_adjmatrix(GM, V);
-	nrDFS_adjmatrix(GM, V);
+	//nrDFS_adjmatrix(GM, V);
+
+	/* For Adjacency List */
+	input_adjlist(GL, &V, &E);
+	print_adjlist(GL, V);
+
+	//DFS_adjlist(GL, V);
+	nrDFS_adjlist(GL, V);
 
 	return 0;
 }
@@ -59,11 +68,11 @@ void init_stack() {
 	top = -1;
 }
 
-int push(int t) {
+void push(int t) {
 	// Stack Overflow
 	if (top >= MAX - 1) {
 		printf("Stack Overflow!!!\n");
-		return -1;
+		return;
 	}
 	stack[++top] = t;
 	//return t;
@@ -119,7 +128,7 @@ void input_adjmatrix(int a[][MAX_NODE], int *V, int *E) {
 	/* Edge 개수만큼 for-loop */
 	for (int i = 0; i < *E; i++) {
 		printf("Input two node consist of edge -> ");
-		scanf("%s", vertex);
+		scanf("%2s", vertex);
 
 		int x = name2int(vertex[0]);
 		int y = name2int(vertex[1]);
@@ -187,6 +196,109 @@ void nrDFS_adjmatrix(int a[][MAX_NODE], int V) {
 							push(j);
 							check[j] = 1;
 						}
+					}
+				}
+			}
+		}
+	}
+}
+
+void DFS_recur_list(node *a[], int V, int i) {
+	node *t;
+	check[i] = 1;
+	visit(i);
+	for (t = a[i]; t != NULL; t = t->next) {
+		if (check[t->vertex] == 0)
+			DFS_recur_list(a, V, t->vertex);
+	}
+}
+
+void input_adjlist(node *a[], int *V, int *E) {
+	char vertex[3];
+	node *t;
+	int x, y;
+	printf("Input Number of Nodes & Edges : ");
+	//scanf("%d %d", &V, &E);
+	scanf("%d %d", V, E);	// V, E는 이미 int* type
+
+	// GL Initialization (V개의 칸)
+	for (int i = 0; i < *V; i++)
+		a[i] = NULL;
+
+	for (int i = 0; i < *E; i++) {
+		printf("Input Two Nodes consist of Edge -> ");
+		scanf("%2s", vertex);
+
+		x = name2int(vertex[0]);
+		y = name2int(vertex[1]);
+		if (x < 0 || x >= *V || y < 0 || y >= *V) {
+			printf("Invalid Edge Input!!!\n");
+			continue;
+		}
+
+		t = (node *)malloc(sizeof(node));
+		if (t == NULL) {
+			printf("Memory Allocation Failed!!!\n");
+			exit(1);
+		}
+		t->vertex = y;
+		t->next = a[x];
+		a[x] = t;
+
+		/* No Direction in the Graph */
+		t = (node *)malloc(sizeof(node));
+		if (t == NULL) {
+			printf("Memory Allocation Failed!!!\n");
+			exit(1);
+		}
+		t->vertex = x;
+		t->next = a[y];
+		a[y] = t;
+	}
+}
+
+void print_adjlist(node *a[], int V) {
+	node *temp;
+	for (int i = 0; i < V; i++) {
+		printf("%c", int2name(i));
+		temp = a[i];
+		while (temp != NULL) {
+			printf("%3c", int2name(temp->vertex));
+			temp = temp->next;
+		}
+		printf("\n");
+	}
+}
+
+void DFS_adjlist(node *a[], int V) {
+	int i;
+	for (i = 0; i < V; i++) 
+		check[i] = 0;
+	for (i = 0; i < V; i++)
+		if (check[i] == 0) 
+			DFS_recur_list(a, V, i);
+}
+
+void nrDFS_adjlist(node *a[], int V) {
+	int i;
+	node *t;
+
+	init_stack();
+	for (i = 0; i < V; i++) check[i] = 0;
+
+	for (i = 0; i < V; i++) {
+		if (check[i] == 0) {
+			push(i);
+			check[i] = 1;
+
+			while (!is_stack_empty()) {
+				i = pop();
+				visit(i);
+
+				for (t = a[i]; t != NULL; t = t->next) {
+					if (check[t->vertex] == 0) {
+						push(t->vertex);
+						check[t->vertex] = 1;
 					}
 				}
 			}

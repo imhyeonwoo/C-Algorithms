@@ -6,8 +6,8 @@
 #define MAX 40
 
 typedef struct _node {
-	int vertex;
-	struct _node *next;
+    int vertex;
+    struct _node *next;
 }node;
 
 node *GL[MAX_NODE];
@@ -29,9 +29,11 @@ void nrDFS_adjlist(node *a[], int V);
 
 /* Main Function */
 int main(void) {
+    int V, E;
 
 
-	return 0;
+
+    return 0;
 }
 
 /* Function Impelmentations */
@@ -51,7 +53,7 @@ int is_stack_empty() {
     else
         return 0;
     // return (top < 0);
-    // -> ÀÌ·¸°Ôµµ ±¸Çö °¡´É
+    // -> ï¿½Ì·ï¿½ï¿½Ôµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 }
 
 int push(int t) {
@@ -76,22 +78,45 @@ int pop() {
 }
 
 void DFS_recur_list(node *a[], int V, int i) {
-	node *t;
-	check[i] = 1;
-	visit(i);
-	for (t = a[i]; t != NULL; t = t->next) {
-		if (check[t->vertex] == 0)
-			DFS_recur_list(a, V, t->vertex);
-	}
+    node *t;
+    check[i] = 1;
+    visit(i);
+    for (t = a[i]; t != NULL; t = t->next) {
+        if (check[t->vertex] == 0)
+            DFS_recur_list(a, V, t->vertex);
+    }
 }
 
 void DFS_adjlist(node *a[], int V) {
-	int i;
-	for (i = 0; i < V; i++) check[i] = 0;
-	for (i = 0; i < V; i++)
-		if (check[i] == 0) DFS_recur_list(a, V, i);
+    int i;
+    for (i = 0; i < V; i++) check[i] = 0;
+    for (i = 0; i < V; i++)
+        if (check[i] == 0) DFS_recur_list(a, V, i);
 }
 
 void nrDFS_adjlist(node *a[], int V) {
+    int i;
+    node *t;
 
+    init_stack();
+    for (i = 0; i < V; i++) check[i] = 0;
+
+    for (i = 0; i < V; i++) {
+        if (check[i] == 0) {
+            push(i);
+            check[i] = 1;
+
+            while (!is_stack_empty()) {
+                i = pop();
+                visit(i);
+
+                for (t = a[i]; t != NULL; t = t->next) {
+                    if (check[t->vertex] == 0) {
+                        push(t->vertex);
+                        check[t->vertex] = 1;
+                    }
+                }
+            }
+        }
+    }
 }

@@ -123,7 +123,7 @@ void input_adjlist(node *a[], int *V, int *E) {
 	}
 }
 
-void print_adjlist(int *a[], int V) {
+void print_adjlist(node *a[], int V) {
 	node *temp;
 	for (int i = 0; i < V; i++) {
 		printf("%c", int2name(i));
