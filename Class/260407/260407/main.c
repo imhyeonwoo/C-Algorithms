@@ -212,7 +212,7 @@ void DFS_recur_list(node *a[], int V, int i) {
 	}
 }
 
-void DFS_adjlist(int *a[], int V) {
+void DFS_adjlist(node *a[], int V) {
 	// check 배열 초기화
 	for (int i = 0; i < V; i++)
 		check[i] = 0;
@@ -272,14 +272,14 @@ int AP_recur(node *a[], int i) {
 				printf("* %c %2d : %d\n", int2name(i), check[i], m);
 			}
 			else
-				printf("%c %2d : %d\n", int2name(i), check[i], m);
+				printf("  %c %2d : %d\n", int2name(i), check[i], m);
 		}
 		else {
 			if (check[t->vertex] < min)
 				min = check[t->vertex];
 		}
-		return min;
 	}
+	return min;
 }
 
 void AP_search(node *a[], int V) {
