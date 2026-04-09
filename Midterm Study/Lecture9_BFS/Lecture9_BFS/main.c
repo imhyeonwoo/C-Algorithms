@@ -51,6 +51,10 @@ void print_stack();
 void init_queue();
 int put(int k);
 int get();
+int queue_empty();
+
+void BFS_adjmatrix(int a[][MAX_NODE], int V);
+void BFS_adjlist(node *a[], int V);
 
 /* Main Function */
 int main(void) {
@@ -63,6 +67,12 @@ int main(void) {
 	/* Graph -> Adjacencty List */
 	input_adjlist(GL, &V, &E);
 	print_adjlist(GL, V);
+
+	/* BFS */
+	//printf("\nBFS using Adjacency Matrix\n");
+	//BFS_adjmatrix(GM, V);
+	printf("\nBFS using Adjacency List\n");
+	BFS_adjlist(GL, V);
 
 	return 0;
 }
@@ -88,11 +98,11 @@ void input_adjmatrix(int a[][MAX_NODE], int *V, int *E) {
 			a[i][j] = 0;
 	}
 
-	// Diagonal Terms Ï≤òÎ¶¨
+	// Diagonal Terms √≥∏Æ
 	for (int i = 0; i < *V; i++)
 		a[i][i] = 1;
 
-	// EdgeÌè¨Ìï® ÎÖ∏Îìú Ïåç ÏûÖÎ†•Î∞õÍ∏∞
+	// Edge∆˜«‘ ≥ÎµÂ Ω÷ ¿‘∑¬πﬁ±‚
 	for (int i = 0; i < *E; i++) {
 		printf("Input Two Nodes consist of Edge -> ");
 		scanf("%2s", vertex);
@@ -106,6 +116,7 @@ void input_adjmatrix(int a[][MAX_NODE], int *V, int *E) {
 }
 
 void print_adjmatrix(int a[][MAX_NODE], int V) {
+	printf("\nGraph -> Adjacency Matrix\n");
 	for (int i = 0; i < V; i++)
 		printf("%3c", int2name(i));
 	printf("\n");
@@ -130,7 +141,7 @@ void input_adjlist(node *a[], int *V, int *E) {
 	for (int i = 0; i < *V; i++)
 		a[i] = NULL;
 
-	// EdgeÌè¨Ìï® ÎÖ∏Îìú Ïåç ÏûÖÎ†•Î∞õÍ∏∞
+	// Edge∆˜«‘ ≥ÎµÂ Ω÷ ¿‘∑¬πﬁ±‚
 	for (int i = 0; i < *E; i++) {
 		printf("Input Two Nodes consist of Edge -> ");
 		scanf("%2s", vertex);
@@ -150,6 +161,7 @@ void input_adjlist(node *a[], int *V, int *E) {
 }
 
 void print_adjlist(node *a[], int V) {
+	printf("\nGraph -> Adjacency List\n");
 	node *temp;
 	for (int i = 0; i < V; i++) {
 		printf("%c", int2name(i));
@@ -180,7 +192,7 @@ int push(int t) {
 		return -1;
 	}
 	else {
-		stack[++top] = t;	// stackÏùò top+1 ÏûêÎ¶¨Ïóê tÎ•º ÎÑ£ÎäîÎã§
+		stack[++top] = t;	// stack¿« top+1 ¿⁄∏Æø° t∏¶ ≥÷¥¬¥Ÿ
 		return t;
 	}
 }
@@ -200,7 +212,7 @@ void print_stack() {
 }
 
 void init_queue() {
-	// head, tail ÏÉùÏÑ± -> calloc -> Ï¥àÍ∏∞ÏÉÅÌÉú ÍπîÎÅî
+	// head, tail ª˝º∫ -> calloc -> √ ±‚ªÛ≈¬ ±Ú≤˚
 	head = (dnode *)calloc(1, sizeof(dnode));
 	tail = (dnode *)calloc(1, sizeof(dnode));
 
@@ -213,22 +225,22 @@ void init_queue() {
 }
 
 int put(int k) {
-	/* ÏÉàÎ°úÏö¥ ÎÖ∏Îìú tÎ•º ÎßåÎì§Ïñ¥ÏÑú tail Î∞îÎ°ú ÏïûÏóê Î∂ôÏù¥Í∏∞ (Ïù¥Îïå t ÎÖ∏ÎìúÏùò keyÍ∞íÏóê k) */
+	/* ªı∑ŒøÓ ≥ÎµÂ t∏¶ ∏∏µÈæÓº≠ tail πŸ∑Œ æ’ø° ∫Ÿ¿Ã±‚ (¿Ã∂ß t ≥ÎµÂ¿« key∞™ø° k) */
 	dnode *t;
 	
-	// ÏòàÏô∏Ï≤òÎ¶¨
-	if (t = (dnode *)malloc(sizeof(dnode)) == NULL) {
+	// øπø‹√≥∏Æ
+	if ((t = (dnode *)malloc(sizeof(dnode))) == NULL) {
 		printf("Out of Memory!!!\n");
 		return -1;
 	}
 
-	t->key = k;		// ÏÉàÎ°úÏö¥ ÎÖ∏Îìú tÏùò Í∞íÏóê k
+	t->key = k;		// ªı∑ŒøÓ ≥ÎµÂ t¿« ∞™ø° k
 
-	/* TAIL Î∞îÎ°ú Ïïû ÎÖ∏ÎìúÏôÄ ÏÉàÎ°úÏö¥ ÎÖ∏Îìú t Ïù¥Ïñ¥Ï£ºÍ∏∞ */
+	/* TAIL πŸ∑Œ æ’ ≥ÎµÂøÕ ªı∑ŒøÓ ≥ÎµÂ t ¿ÃæÓ¡÷±‚ */
 	tail->prev->next = t;
 	t->prev = tail->prev;
 
-	/* ÏÉàÎ°úÏö¥ ÎÖ∏Îìú tÏôÄ TAIL Ïù¥Ïñ¥Ï£ºÍ∏∞ */
+	/* ªı∑ŒøÓ ≥ÎµÂ tøÕ TAIL ¿ÃæÓ¡÷±‚ */
 	tail->prev = t;
 	t->next = tail;
 
@@ -236,28 +248,91 @@ int put(int k) {
 }
 
 int get() {
-	/* HEAD Î∞îÎ°ú Îí§ ÎÖ∏ÎìúÎ•º Í∫ºÎÇ¥Í∏∞. Ï¶â, frontÏ™Ω Îç∞Ïù¥ÌÑ∞ ÏÇ≠Ï†ú */
+	/* HEAD πŸ∑Œ µ⁄ ≥ÎµÂ∏¶ ≤®≥ª±‚. ¡Ô, front¬  µ•¿Ã≈Õ ªË¡¶ */
 	dnode *t;
 	int k;
 
-	/* tÍ∞Ä HEAD Î∞îÎ°ú Îí§ ÎÖ∏Îìú(ÏÇ≠Ï†úÎê† ÎÖ∏Îìú)Î•º Í∞ÄÎ¶¨ÌÇ§Í≤å ÌïòÍ∏∞*/
+	/* t∞° HEAD πŸ∑Œ µ⁄ ≥ÎµÂ(ªË¡¶µ… ≥ÎµÂ)∏¶ ∞°∏Æ≈∞∞‘ «œ±‚*/
 	t = head->next;
 
-	// ÏòàÏô∏Ï≤òÎ¶¨ : QueueÍ∞Ä ÎπÑÏñ¥ÏûàÎäî ÏÉÅÌÉú
+	// øπø‹√≥∏Æ : Queue∞° ∫ÒæÓ¿÷¥¬ ªÛ≈¬
 	if (t == tail) {
 		printf("Queue Underflow!!!\n");
 		return -1;
 	}
 
-	/* ÏÇ≠Ï†úÌïòÍ∏∞ Ï†ÑÏóê ÏÇ≠Ï†úÌï† ÎÖ∏ÎìúÏùò Îç∞Ïù¥ÌÑ∞(keyÏóê Ìï¥Îãπ) Î∞±ÏóÖ */
+	/* ªË¡¶«œ±‚ ¿¸ø° ªË¡¶«“ ≥ÎµÂ¿« µ•¿Ã≈Õ(keyø° «ÿ¥Á) πÈæ˜ */
 	k = t->key;
 
-	/* HEADÎûë ÏÇ≠Ï†úÎÖ∏Îìú Îí§ ÎÖ∏Îìú Ïù¥Ïñ¥Ï£ºÍ∏∞ */
+	/* HEAD∂˚ ªË¡¶≥ÎµÂ µ⁄ ≥ÎµÂ ¿ÃæÓ¡÷±‚ */
 	head->next = t->next;
 	t->next->prev = head;
 
-	// ÎèôÏ†Å Ìï†ÎãπÌïú ÎÖ∏Îìú Î©îÎ™®Î¶¨ Ìï¥Ï†ú
+	// µø¿˚ «“¥Á«— ≥ÎµÂ ∏ﬁ∏∏Æ «ÿ¡¶
 	free(t);
 
 	return k;
+}
+
+int queue_empty() {
+	return (head->next == tail);
+}
+
+void BFS_adjmatrix(int a[][MAX_NODE], int V) {
+	init_queue();
+	for (int i = 0; i < V; i++)
+		check[i] = 0;
+
+	for (int i = 0; i < V; i++) {
+		if (check[i] == 0) {
+			put(i);
+			check[i] = 1;
+
+			while (!queue_empty()) {
+				int v = get();
+				visit(v);
+
+				/* vø° ¿Œ¡¢«— ≥ÎµÂ ≈Ωªˆ */
+				for (int j = 0; j < V; j++) {
+					// øÏº± Adjacency Matirxø°º≠ element∞° 1¿Œ¡ˆ »Æ¿Œ <=> ¡Ô, ¿Œ¡¢«—¡ˆ∫Œ≈Õ √º≈©
+					if (a[v][j] != 0) {
+						// ±◊ ¥Ÿ¿Ω j ≥ÎµÂ πÊπÆ «ﬂæ˙¥¬¡ˆ √º≈©
+						if (check[j] == 0) {
+							// ø©±‚±Ó¡ˆ ø‘¿∏∏È ¿Ã¡¶ j ≥ÎµÂ Queueø° ≥÷æÓ¡÷±‚
+							put(j);
+							check[j] = 1;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+void BFS_adjlist(node *a[], int V) {
+	init_queue();
+	for (int i = 0; i < V; i++)
+		check[i] = 0;
+
+	for (int i = 0; i < V; i++) {
+		// i ≥ÎµÂ∫Œ≈Õ »Æ¿Œ
+		if (check[i] == 0) {
+			put(i);
+			check[i] = 1;
+
+			while (!queue_empty()) {	// i≥ÎµÂøÕ ¿Œ¡¢«— æ÷µÈ ¿÷¥¬¡ˆ ∞ÀªÁ => ¡Ô, a[i]∞° ∞°∏Æ≈∞¥¬ ø¨∞· ∏ÆΩ∫∆Æ »Æ¿Œ
+				int v = get();
+				visit(v);
+
+				/* ≥°±Ó¡ˆ(NULL ≥™ø√ ∂ß±Ó¡ˆ) ≥ÎµÂ ø≈±‚∏Èº≠ ∞ÀªÁ */
+				for (node *t = a[v]; t != NULL; t = t->next) {
+					if (check[t->vertex] == 0) {	// ¿ÃπÃ πÊπÆ«ﬂ¥¬¡ˆ ∞ÀªÁ
+						// Queueø° ¡˝æÓ≥÷±‚
+						put(t->vertex);
+						check[t->vertex] = 1;
+					}
+				}
+			}
+		}
+	}
 }
