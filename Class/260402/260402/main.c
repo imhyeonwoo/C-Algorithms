@@ -223,7 +223,7 @@ int get() {
 }
 
 int queue_empty() {
-	if (head->next = tail)
+	if (head->next == tail)
 		return 1;
 	else
 		return 0;
