@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture7-1_AdjacencyMatrix/Lecture7-1_AdjacencyMatrix.vcxproj" />
+</Solution>
