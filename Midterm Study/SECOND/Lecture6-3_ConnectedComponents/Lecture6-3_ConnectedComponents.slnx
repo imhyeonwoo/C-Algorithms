@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture6-3_ConnectedComponents/Lecture6-3_ConnectedComponents.vcxproj" Id="1559e212-3dfc-42c3-8be3-b76728a0113b" />
+</Solution>
