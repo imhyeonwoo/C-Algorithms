@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture6-2_RegionFilling/Lecture6-2_RegionFilling.vcxproj" />
+</Solution>

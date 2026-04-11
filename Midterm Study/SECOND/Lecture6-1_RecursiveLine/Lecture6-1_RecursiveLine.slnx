@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture6-1_RecursiveLine/Lecture6-1_RecursiveLine.vcxproj" />
+</Solution>
