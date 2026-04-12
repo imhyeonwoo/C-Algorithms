@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture8-2_DFS-AdjList/Lecture8-2_DFS-AdjList.vcxproj" />
+</Solution>

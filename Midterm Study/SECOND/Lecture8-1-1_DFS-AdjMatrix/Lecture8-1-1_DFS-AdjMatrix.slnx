@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture8-1-1_DFS-AdjMatrix/Lecture8-1-1_DFS-AdjMatrix.vcxproj" Id="c573ef6b-dec9-4aaf-afcf-faee2af34394" />
+</Solution>
