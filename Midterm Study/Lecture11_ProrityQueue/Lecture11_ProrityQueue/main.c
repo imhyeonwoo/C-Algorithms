@@ -32,7 +32,25 @@ void heap_sort(int *a, int N);
 
 /* entry point */
 int main(void) {
-	int V, E;
+	char str[] = "TOSORTALGORITHM";
+	int a[MAX_NODE];
+	int N = strlen(str);
+
+	for (int i = 0; i < N; i++) {
+		a[i + 1] = str[i];			// heap은 index 1부터
+	}
+
+	printf("Original Data : ");
+	for (int i = 1; i <= N; i++)
+		printf("%c ", a[i]);
+	printf("\n");
+
+	heap_sort(a, N);
+
+	printf("Sorted Result : ");
+	for (int i = 1; i <= N; i++)
+		printf("%c ", a[i]);
+	printf("\n");
 
 	return 0;
 }
