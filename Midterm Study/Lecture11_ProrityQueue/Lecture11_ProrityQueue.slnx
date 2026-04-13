@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture11_ProrityQueue/Lecture11_ProrityQueue.vcxproj" Id="c1db74b2-9610-490a-8871-3d0959c9299a" />
+</Solution>
