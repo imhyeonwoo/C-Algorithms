@@ -24,6 +24,9 @@ int stack[MAX];
 int top;
 int check[MAX_NODE];
 
+int order;
+int son_of_root;
+
 /* function prototypes */
 int name2int(char c);
 char int2name(int i);
@@ -54,6 +57,9 @@ void nr_DFS_adjlist(int *a[], int V);
 void BFS_adjmatrix(int a[][MAX_NODE], int V);
 void BFS_adjlist(int *a[], int V);
 
+int AP_recur(node *a[], int i);
+void AP_search(node *a[], int V);
+
 /* entry point */
 int main(void) {
 	int V, E;
@@ -69,6 +75,8 @@ int main(void) {
 	DFS_adjlist(GL, V);
 	nr_DFS_adjlist(GL, V);
 	BFS_adjlist(GL, V);
+
+	AP_search(GL, V);
 
 	return 0;
 }
@@ -395,4 +403,59 @@ void BFS_adjlist(int *a[], int V) {
 			}
 		}
 	}
+}
+
+int AP_recur(node *a[], int i) {
+	int min, m;
+	// min : "내가" 갈 수 있는 가장 위 노드의 방문 순서(check 값)
+	// m   : 나의 "자식"이 갈 수 있는 가장 위 노드의 방문 순서(check 값)
+	check[i] = min = ++order;
+
+	/* 정점 i와 인접한 모든 정점을 순서대로 보자 */
+	for (node *t = a[i]; t != NULL; t = t->next) {
+		/* root 정점(i == 0)은 따로 처리! */
+		if (i == 0 && check[t->vertex] == 0)
+			son_of_root++;
+
+		/* Tree Edge */
+		if (check[t->vertex] == 0) {
+			m = AP_recur(a, t->vertex);
+
+			if (m < min)
+				min = m;
+
+			if(m >= check[i] && i != 0)
+				printf("* %c %10d %30d\n", int2name(i), check[i], m);
+			else
+				printf("  %c %10d %30d\n", int2name(i), check[i], m);
+		}
+		/* Non-tree Edge */
+		else {
+			if (check[t->vertex] < min)
+				min = check[t->vertex];
+		}
+	}
+
+	return min;
+}
+
+void AP_search(node *a[], int V) {
+	printf("\nFind Articulation Points\n");
+	printf("Node | Order of Visit | Highest Position connected with its children\n");
+
+	node *t;
+
+	/* Initialization */
+	for (int i = 0; i < V; i++)
+		check[i] = 0;
+	order = son_of_root = 0;
+
+	AP_recur(a, 0);
+
+	/* root node 검사 결과 */
+	if (son_of_root > 1)
+		printf("\n* ");
+	else
+		printf("\n  ");
+	printf("%c son : %d\n", int2name(0), son_of_root);
 }
