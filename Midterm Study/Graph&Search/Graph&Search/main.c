@@ -409,7 +409,11 @@ int AP_recur(node *a[], int i) {
 	int min, m;
 	// min : "내가" 갈 수 있는 가장 위 노드의 방문 순서(check 값)
 	// m   : 나의 "자식"이 갈 수 있는 가장 위 노드의 방문 순서(check 값)
-	check[i] = min = ++order;
+	//check[i] = min = ++order;
+	order++;		// order을 1 증가 : 새로 방문했으니 방문 순서 1증가
+	min = order;	// 현재 i가 갈 수 있는 가장 위 노드의 방문 순서 초기값
+					// 내가 갈 수 있는 가장 위 노드 = 나 자신
+	check[i] = min;	// 그 방문 순서를 check[i]에 넣음
 
 	/* 정점 i와 인접한 모든 정점을 순서대로 보자 */
 	for (node *t = a[i]; t != NULL; t = t->next) {
@@ -442,8 +446,6 @@ int AP_recur(node *a[], int i) {
 void AP_search(node *a[], int V) {
 	printf("\nFind Articulation Points\n");
 	printf("Node | Order of Visit | Highest Position connected with its children\n");
-
-	node *t;
 
 	/* Initialization */
 	for (int i = 0; i < V; i++)
