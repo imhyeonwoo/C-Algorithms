@@ -57,8 +57,12 @@ void heap_sort(int *a, int N);		// 여기서 N은 데이터 길이임
 
 /* Main Function */
 int main(void) {
-	char data[10] = "ABC";
+	int data[5] = { 0, 30, 10, 40, 20 };
 	heap_sort(data, 4);
+
+	for (int i = 1; i <= 4; i++)
+		printf("%d ", data[i]);
+	printf("\n");
 
 	return 0;
 }
@@ -182,7 +186,7 @@ int put(int k) {
 	dnode *t;
 
 	// 예외처리
-	if (t = (dnode *)malloc(sizeof(dnode)) == NULL) {
+	if ((t = (dnode *)malloc(sizeof(dnode))) == NULL) {
 		printf("Out of Memory!!!\n");
 		return -1;
 	}

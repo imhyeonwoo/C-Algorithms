@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PriorityQueue/PriorityQueue.vcxproj" Id="ab4b39e7-9285-499d-816c-9a29d595d8cc" />
+</Solution>
