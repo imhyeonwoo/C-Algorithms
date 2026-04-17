@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="BFS_review/BFS_review.vcxproj" />
+  <Project Path="BFS_review/BFS_review.vcxproj" Id="8cdc9ebe-44b6-4b39-af9d-859fbe5f911b" />
 </Solution>

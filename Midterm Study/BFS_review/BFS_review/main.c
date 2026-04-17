@@ -189,12 +189,15 @@ void visit(int i) {
 
 void BFS_adjmatrix(int a[][MAX_NODE], int V) {
 	printf("\nBFS Visit Order (using Adjacency Matrix)\n");
+	int cnt = 0;
+
 	init_queue();
 	for (int i = 0; i < V; i++)
 		check[i] = 0;
 
 	for (int i = 0; i < V; i++) {
 		if (check[i] == 0) {
+			++cnt;
 			put(i);
 			check[i] = 1;
 
@@ -215,14 +218,17 @@ void BFS_adjmatrix(int a[][MAX_NODE], int V) {
 	}
 }
 
-void BFS_adjlist(int *a[], int V) {
+void BFS_adjlist(node *a[], int V) {
 	printf("\nBFS Visit Order (using Adjacency List)\n");
+	int cnt = 0;
+
 	init_queue();
 	for (int i = 0; i < V; i++)
 		check[i] = 0;
 
 	for (int i = 0; i < V; i++) {
 		if (check[i] == 0) {
+			++cnt;
 			put(i);
 			check[i] = 1;
 
