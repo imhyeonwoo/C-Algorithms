@@ -218,7 +218,7 @@ void nr_DFS_adjmatrix(int a[][MAX_NODE], int V) {
 	}
 }
 
-void DFS_recur_list(int *a[], int V, int i) {
+void DFS_recur_list(node *a[], int V, int i) {
 	check[i] = 1;
 	visit(i);
 
@@ -228,7 +228,7 @@ void DFS_recur_list(int *a[], int V, int i) {
 	}
 }
 
-void DFS_adjlist(int *a[], int V) {
+void DFS_adjlist(node *a[], int V) {
 	printf("\nDFS using Adjacency List (Recursive)\n");
 	for (int i = 0; i < V; i++)
 		check[i] = 0;
@@ -239,7 +239,7 @@ void DFS_adjlist(int *a[], int V) {
 	}
 }
 
-void nr_DFS_adjlist(int *a[], int V) {
+void nr_DFS_adjlist(node *a[], int V) {
 	printf("\nDFS using Adjacency List (Non-Recursive)\n");
 	init_stack();
 	for (int i = 0; i < V; i++)
