@@ -76,7 +76,7 @@ void upheap(int *a, int k) {
 void downheap(int *a, int N, int k) {
 	int v = a[k];	// 아래로 내려보낼 원소
 
-	/* k가 internal node인 동안만 */
+	/* k가 internal node인 동안만 : 왼쪽 자식(2k)이라도 존재해야함 => 2k <= N */
 	/* 더 큰 자식을 나의 자리로 양보 */
 	while (k <= N / 2) {
 		// 왼쪽 자식부터
@@ -90,8 +90,9 @@ void downheap(int *a, int N, int k) {
 			break;
 
 		a[k] = a[i];	// 나의 자리를 더 큰 자식에게 양보...
-		k = i;	// 더 내려갈 수 있기 위해...
-	}	/* while문 탈출 -> v가 들어갈 위치(k) 찾음 */
+		k = i;	// 더 큰 자식을 부모 자리로 올렸으므로, v가 들어갈 다음 후보 위치를 자식 자리 i로 내림
+	}	
+	/* while문 탈출 -> v가 들어갈 위치(k) 찾음 */
 
 	a[k] = v;
 }
