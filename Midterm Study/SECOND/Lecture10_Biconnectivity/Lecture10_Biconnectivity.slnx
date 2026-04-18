@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Lecture10_Biconnectivity/Lecture10_Biconnectivity.vcxproj" />
+  <Project Path="Lecture10_Biconnectivity/Lecture10_Biconnectivity.vcxproj" Id="d388e07a-00ca-4fb4-be77-4f10441587fc" />
 </Solution>
