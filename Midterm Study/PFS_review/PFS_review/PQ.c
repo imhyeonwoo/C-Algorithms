@@ -120,7 +120,7 @@ void downheap(int h[], int k) {
 	while (2 * k <= nheap) {
 		int i = k << 1;
 		// 오른쪽 자식도 있나?
-		if (i + 1 <= nheap && check[h[i]] < check[h[i + 1])
+		if (i + 1 <= nheap && check[h[i]] < check[h[i + 1]])
 			i++;
 		
 		// terminate condition
