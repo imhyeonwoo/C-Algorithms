@@ -6,12 +6,12 @@
 #define INT_MAX 10000
 #define UNSEEN (-INT_MAX)
 
-#define UNION 0
-#define ONLY_FIND 1
+#define UNION 1
+#define ONLY_FIND 0
 
 typedef struct _node {
 	int vertex;
-	int weight;	// 추가
+	int weight;
 	struct _node *next;
 }node;
 
@@ -37,7 +37,6 @@ void input_adjmatrix(int a[][MAX_NODE], int *V, int *E);
 void print_adjmatrix(int a[][MAX_NODE], int V);
 void input_adjlist(node *g[], int *V, int *E);
 void print_adjlist(node *g[], int V);
-//void visit(int i);
 void visit(int e);
 
 //void upheap(int h[], int k);
@@ -75,7 +74,7 @@ int main(void) {
 	input_edge(Edge, &V, &E);
 	printf("\n\nVisit Order of Minimum Spanning Tree\n");
 	kruskal(Edge, V, E);
-	printf("\n\nMinimum cos is %d\n", cost);
+	printf("\n\nMinimum cost is %d\n", cost);
 	fclose(fp);
 
 	return 0;
@@ -173,29 +172,34 @@ void visit(int e) {
 	cost += Edge[e].weight;
 }
 
-void upheap(edge e[], int k) {
-	edge v;
-	v = e[k];
-	while (e[k / 2].weight <= v.weight && k / 2 > 0) {
-		e[k] = e[k / 2];
+/* Modified */
+void upheap(int h[], int k) {
+	int v = h[k];
+
+	while (k > 1 && Edge[h[k / 2]].weight > Edge[v].weight) {
+		h[k] = h[k / 2];
 		k /= 2;
 	}
-	e[k] = v;
+	h[k] = v;
 }
 
-void downheap(edge e[], int k) {
-	edge v;
-	v = e[k];
+/* Modified */
+void downheap(int h[], int k) {
+	int v = h[k];
+
 	while (k <= nheap / 2) {
-		int i = k << 1;
-		if (i < nheap && check[e[i].weight] < check[e[i+1].weight)
+		int i = 2 * k;
+
+		if (i < nheap && Edge[h[i]].weight > Edge[h[i + 1]].weight)
 			i++;
 
-		if (check[v.weight] >= check[e[i].weight])
+		if (Edge[v].weight <= Edge[h[i]].weight)
 			break;
+
 		h[k] = h[i];
 		k = i;
 	}
+	h[k] = v;
 }
 
 void insert(int *a, int *N, int v) {
@@ -206,7 +210,7 @@ void insert(int *a, int *N, int v) {
 int extract(int *a, int *N) {
 	int v = a[1];	// root = max heap에서 가장 큰 값, 반환용
 	a[1] = a[(*N)--];
-	downheap(a, *N);
+	downheap(a, 1);
 
 	return v;
 }
@@ -339,12 +343,13 @@ void find_init(int elem) {
 }
 
 void kruskal(edge e[], int V, int E) {
-	int n = 0;
+	int n, val = 0;
 	find_init(V);
 	pq_init();
 	for (n = 0; n < E; n++)
 		pq_insert(heap, n);
 
+	n = 0;
 	while (!pq_empty()) {
 		int val = pq_extract(heap);
 		if (find_set(e[val].v1, e[val].v2, UNION)) {
@@ -361,9 +366,9 @@ void input_edge(edge e[], int *V, int *E) {
 	char vertex[3];
 	int w;
 	printf("\nInput number of nodes and edges\n");
-	fscaf(fp, "%d %d", V, E);
+	fscanf(fp, "%d %d", V, E);
+	printf("Input Two Nodes consisting of Edge and its Weight -> ");
 	for (int i = 0; i < *E; i++) {
-		printf("Input Two Nodes consist of Edge and its Weight -> ");
 		fscanf(fp, "%s %d", vertex, &w);
 
 		vertex[2] = NULL;
