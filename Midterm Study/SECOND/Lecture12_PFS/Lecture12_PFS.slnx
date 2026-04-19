@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture12_PFS/Lecture12_PFS.vcxproj" Id="c6e3ea33-9753-4855-9520-0ce1e1441fbe" />
+</Solution>
