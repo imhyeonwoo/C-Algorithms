@@ -57,8 +57,8 @@ int main(void) {
 
 	input_adjlist(GL, &V, &E);
 	print_adjlist(GL, V);
-	DFS_adjlist(GL, V);
-	//nrDFS_adjlist(GL, V);
+	//DFS_adjlist(GL, V);
+	nrDFS_adjlist(GL, V);
 	AP_search(GL, V);
 
 	return 0;

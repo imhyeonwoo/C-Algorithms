@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="DFS/DFS.vcxproj" />
+  <Project Path="DFS/DFS.vcxproj" Id="ece5fc86-4788-4e56-b0b3-2f34d171a977" />
 </Solution>

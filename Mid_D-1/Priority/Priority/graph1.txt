@@ -1,2 +1,10 @@
-6 7
-AB 4 AC 1 AD 2 AE 3 CD 2 DF 4 EF 4
+6 9
+AB 4
+AC 2
+AD 5
+BC 1
+BE 3
+CD 2
+CE 4
+DF 1
+EF 2

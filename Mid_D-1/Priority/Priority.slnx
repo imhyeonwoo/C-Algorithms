@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Priority/Priority.vcxproj" />
+  <Project Path="Priority/Priority.vcxproj" Id="868786fe-fa82-4b42-b2f0-ce3d47c56262" />
 </Solution>

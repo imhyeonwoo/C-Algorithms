@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Kruskal/Kruskal.vcxproj" />
+  <Project Path="Kruskal/Kruskal.vcxproj" Id="28cab0f3-e2a5-4bee-a4db-7c490531b0b5" />
 </Solution>

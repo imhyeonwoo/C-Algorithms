@@ -149,17 +149,18 @@ void input_edge(edge e[], int *V, int *E) {
 	}
 }
 
+/*	< Union-Find Algorithm >
+- 이미 같은 집합(즉, root가 같은)인 두 정점을 다시 edge로 연결하면 cycle이 생김
+- Find : 어떤 원소가 속한 집합의 "대표 원소(root)를 찾기"
+- Union : Spanning Tree는 모든 정점이 연결되어 있어야함 -> "root가 다른" 두 집합을 하나로 합치기
+*/
+
 void find_init(int elem) {
 	/* Union-Find 초기화 : 모든 정점을 처음에 각각 독립된 집합으로 만들기 */
 	for (int i = 0; i < elem; i++)
 		parent[i] = -1;		// 이전에 root의 부모는 -1로 하기로 했었음
 }
 
-/*	< Union-Find Algorithm >
-- 이미 같은 집합(즉, root가 같은)인 두 정점을 다시 edge로 연결하면 cycle이 생김
-- Find : 어떤 원소가 속한 집합의 "대표 원소(root)를 찾기"
-- Union : Spanning Tree는 모든 정점이 연결되어 있어야함 -> "root가 다른" 두 집합을 하나로 합치기
-*/
 void union_set(int elem, int asso) {
 	/* elem이 속한 root를 asso가 속한 root에 붙여버리기 : 아래 find_set 함수랑 같이 봐야함 */
 	parent[elem] = asso;
