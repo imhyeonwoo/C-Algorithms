@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="BFS/BFS.vcxproj" Id="f71150c0-1ff2-40fc-a1a4-094b3a60c4cc" />
+</Solution>
