@@ -123,11 +123,11 @@ void downheap(int h[], int k) {
 
 	while (2 * k <= nheap) {
 		int i = k << 1;
-		if (i + 1 <= nheap && check[i] < check[h[i + 1]])
+		if (i + 1 <= nheap && check[h[i]] < check[h[i + 1]])
 			i++;
 
 		/* terminate condition */
-		if (check[h[i]] >= check[h[i]])
+		if (check[v] >= check[h[i]])
 			break;
 
 		h[k] = h[i];
