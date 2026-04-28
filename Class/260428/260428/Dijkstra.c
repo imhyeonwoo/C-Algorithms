@@ -30,7 +30,9 @@ int main(void) {
 
 	input_adjmatrix(GM, &V, &E);
 	print_adjmatrix(GM, V);
-	//dijkstra(GM, name2int('F'), V);
+	printf("\n");
+	dijkstra(GM, name2int('F'), V);
+	//dijkstra(GM, name2int('A'), V);
 
 	return 0;
 }
@@ -55,8 +57,17 @@ void input_adjmatrix(int a[][MAX_NODE], int *V, int *E) {
 			a[i][j] = 0;
 	}
 
-	for (int i = 0; i < *V; i++)
-		a[i][i] = 0;
+	//for (int i = 0; i < *V; i++)
+	//	a[i][i] = 1;
+	for (int i = 0; i < *V; i++) {
+		for (int j = 0; j < *V; j++) {
+			// diagonal terms
+			if (i == j)
+				a[i][j] = 0;
+			else
+				a[i][j] = INFINITE;
+		}
+	}
 
 	for (int i = 0; i < *E; i++) {
 		//printf("Input Two Nodes consist of Edge and its weight -> ");
@@ -72,19 +83,35 @@ void print_adjmatrix(int a[][MAX_NODE], int V) {
 	printf("Graph -> Adjacency Matrix\n\n");
 	printf(" ");
 	for (int i = 0; i < V; i++)
-		printf("%3c", int2name(i));
+		printf("%5c", int2name(i));
 	printf("\n");
 	for (int i = 0; i < V; i++) {
 		printf("%c", int2name(i));
 		for (int j = 0; j < V; j++) {
-			printf("%3d", a[i][j]);
+			printf("%5d", a[i][j]);
 		}
 		printf("\n");
 	}
 }
 
-void print_distance(int a[], int s, int V) {
+void print_distance(int a[], int x, int V) {
+	printf("%c ", int2name(x));
 
+	for (int i = 0; i < V; i++) {
+		printf("%5d", a[i]);
+	}
+	printf("\n");
+
+	if (x == name2int('H')) {
+		printf("\n");
+
+		for (int i = 0; i < V; i++) {
+			if (parent[i] < 0)
+				printf("-\n");
+			else
+				printf("%c\n", int2name(parent[i]));
+		}
+	}
 }
 
 void dijkstra(int a[][MAX_NODE], int s, int V) {
@@ -107,12 +134,14 @@ void dijkstra(int a[][MAX_NODE], int s, int V) {
 		x = 0;
 		while (check[x])
 			x++;
+
 		for (i = x; i < V; i++) {
 			if (check[i] == 0 && distance[i] < distance[x])
 				x = i;
-			check[x] = 1;
-			checked++;
 		}
+		check[x] = 1;
+		checked++;
+
 		for (y = 0; y < V; y++) {
 			if (x == y || a[x][y] >= INFINITE || check[y])
 				continue;

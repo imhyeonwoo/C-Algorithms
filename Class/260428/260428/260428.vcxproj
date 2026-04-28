@@ -21,6 +21,9 @@
   <ItemGroup>
     <ClCompile Include="Dijkstra.c" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="graph.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>

@@ -37,48 +37,26 @@ void adjust_heap(int h[], int n);
 int pq_update(int h[], int v, int p);
 void print_heap(int h[]);
 void PFS_adjlist(node *g[], int V);
+void shortest_adjlist(node *g[], int start, int V);
 void print_tree(int parent[], int start, int n);
-int edge_weight(node *g[], int u, int v);
-void print_cost(node *g[], int parent[], int n);
-FILE *open_graph_file(void);
 
 /* entry point */
 int main(void) {
 	int V, E;
-	fp = open_graph_file();
-	if (fp == NULL) {
-		fprintf(stderr, "Failed to open graph.txt\n");
-		return 1;
-	}
+	fp = fopen("graph.txt", "rt");
 
 	input_adjlist(G, &V, &E);
 	printf("Original Graph\n");
 	print_adjlist(G, V);
 
 	printf("Visit order of Minimum Spanning Tree\n");
-	PFS_adjlist(G, V);
+	//PFS_adjlist(G, V);
+	shortest_adjlist(G, name2int('F'), V);
 	print_tree(parent, 0, V);
-	print_cost(G, parent, V);
 
 	fclose(fp);
 
 	return 0;
-}
-
-FILE *open_graph_file(void) {
-	const char *paths[] = {
-		"graph.txt",
-		"260428\\graph.txt",
-		"..\\..\\260428\\graph.txt"
-	};
-
-	for (int i = 0; i < (int)(sizeof(paths) / sizeof(paths[0])); i++) {
-		FILE *candidate = fopen(paths[i], "rt");
-		if (candidate != NULL)
-			return candidate;
-	}
-
-	return NULL;
 }
 
 /* function definitions */
@@ -212,6 +190,7 @@ void print_heap(int h[]) {
 }
 
 void PFS_adjlist(node *g[], int V) {
+	int cost = 0;
 	/* 초기화 */
 	pq_init();
 	for (int i = 0; i <= V; i++) {
@@ -222,7 +201,7 @@ void PFS_adjlist(node *g[], int V) {
 	for (int i = 0; i < V; i++) {
 		if (check[i] == UNSEEN) {			// connected component의 root
 			parent[i] = -1;		// root의 부모는 -1로 설정
-			pq_update(heap, i, 0);
+			pq_update(heap, i, UNSEEN);
 
 			while (!pq_empty()) {
 				print_heap(heap);			// 현재 heap 상태 출력
@@ -234,11 +213,52 @@ void PFS_adjlist(node *g[], int V) {
 				/* 현재 정점 v에 인접한 정점들을 조사해서 앞으로 방문할 후보들(PQ)을 갱신 */
 				for (node *t = g[v]; t != NULL; t = t->next) {
 					if (check[t->vertex] < 0)	// 방문 확정 안된 애들
-						if (pq_update(heap, t->vertex, -t->weight-check[v]))
+						if (pq_update(heap, t->vertex, -t->weight))
 							parent[t->vertex] = v;
 				}
 			}
 		}
+	}
+
+	for (int i = 0; i < V; i++) {
+		if (parent[i] != -1)
+			cost += check[i];
+	}
+	printf("\nMinimum cost is %d\n", cost);
+}
+
+void shortest_adjlist(node *g[], int start, int V) {
+	node *t;
+	pq_init();
+
+	for (int i = 0; i < V; i++) {
+		check[i] = UNSEEN;
+		parent[i] = 0;
+	}
+
+	int v = start;
+	if (check[v] == UNSEEN) {
+		parent[v] = -1;
+		pq_update(heap, v, 0);
+		while (!pq_empty()) {
+			print_heap(heap);
+			v = pq_extract(heap);
+			check[v] = -check[v];		// convert fringe vertex -> tree vertex
+			visit(v);
+
+			for (t = g[v]; t != NULL; t = t->next) {
+				if (check[t->vertex] < 0)	// fringe or UNSEEN vertex
+					//if (pq_update(heap, t->vertex, -t->weight - check[v]))
+					//	parent[t->vertex] = v;
+					if (pq_update(heap, t->vertex, -(t->weight + check[v])))
+						parent[t->vertex] = v;		// give a priority to the accumulated w
+			}
+		}
+	}
+
+	printf("\nShortest cost from %c\n", int2name(start));
+	for (int i = 0; i < V; i++) {
+		printf("%c : %d\n", int2name(i), check[i]);
 	}
 }
 
@@ -257,34 +277,4 @@ void print_tree(int parent[], int start, int n) {
 			printf("%c ", int2name(parent[i]));
 	}
 	printf("\n");
-}
-
-int edge_weight(node *g[], int u, int v) {
-	for (node *t = g[u]; t != NULL; t = t->next) {
-		if (t->vertex == v)
-			return t->weight;
-	}
-
-	return -1;
-}
-
-void print_cost(node *g[], int parent[], int n) {
-	int total = 0;
-
-	printf("\nTree edges\n");
-	for (int i = 0; i < n; i++) {
-		if (parent[i] < 0)
-			continue;
-
-		int weight = edge_weight(g, i, parent[i]);
-		if (weight < 0) {
-			printf("%c-%c : not found\n", int2name(parent[i]), int2name(i));
-			continue;
-		}
-
-		total += weight;
-		printf("%c-%c : %d\n", int2name(parent[i]), int2name(i), weight);
-	}
-
-	printf("Total cost: %d\n", total);
 }
