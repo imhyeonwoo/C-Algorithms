@@ -42,18 +42,18 @@ int main(void) {
 	int V, E;
 	fp = fopen("graph.txt", "rt");
 
-	//input_adjlist(GL, &V, &E);
-	//print_adjlist(GL, V);
+	input_adjlist(GL, &V, &E);
+	print_adjlist(GL, V);
 
-	//DFS_directed(GL, V);
+	DFS_directed(GL, V);
 
-	printf("Original Graph (Adjacency Matrix)\n");
-	input_adjmatrix(GM, &V, &E);
-	print_adjmatrix(GM, V);
+	//printf("Original Graph (Adjacency Matrix)\n");
+	//input_adjmatrix(GM, &V, &E);
+	//print_adjmatrix(GM, V);
 
-	printf("\nWarshall Algorithm using Adjmatrix\n");
-	warshall_matrix(GM, V);
-	print_adjmatrix(GM, V);
+	//printf("\nWarshall Algorithm using Adjmatrix\n");
+	//warshall_matrix(GM, V);
+	//print_adjmatrix(GM, V);
 
 	return 0;
 }
@@ -95,7 +95,8 @@ int pop() {
 }
 
 void visit(int i) {
-	printf("Visit %c\n", int2name(i));
+	//printf("Visit %c\n", int2name(i));
+	printf("%c ", int2name(i));
 }
 
 void input_adjmatrix(int g[][MAX_NODE], int *V, int *E) {
@@ -166,6 +167,7 @@ void print_adjlist(node *a[], int V) {
 void DFS_directed(node *a[], int V) {
 	node *t;
 	init_stack();
+	printf("\nStarting Node | Reachable Nodes\n");
 	for (int i = 0; i < V; i++) {
 		for (int j = 0; j < V; j++) { 
 			check[j] = 0;
@@ -173,7 +175,7 @@ void DFS_directed(node *a[], int V) {
 
 		push(i);
 		check[i] = 1;
-		printf("\n%c : ", int2name(i));		// visit
+		printf("\n%7c         ", int2name(i));
 		while (!stack_empty()) {
 			int v = pop();
 			visit(v);
@@ -186,6 +188,11 @@ void DFS_directed(node *a[], int V) {
 		}
 	}
 }
+
+/* Warshall Algorithm
+- If G[x][y] and G[y][z] are 1
+- then G[x][z] can be set to 1
+*/
 
 void warshall_matrix(int a[][MAX_NODE], int V) {
 	int x, y, k;
@@ -201,7 +208,11 @@ void warshall_matrix(int a[][MAX_NODE], int V) {
 	}
 }
 
-// List ¹öÀüÀÇ warshallµµ ¸¸µé¾îº¸±â
-void warshall_list(node *a[], int V) {
-
-}
+// List ë²„ì „ì˜ warshallë„ ë§Œë“¤ì–´ë³´ê¸°
+//void warshall_list(node *a[], int V) {
+//	int x, y, k;
+//	node *t;
+//	for (x = 0; x < V; x++) {
+//
+//	}
+//}
