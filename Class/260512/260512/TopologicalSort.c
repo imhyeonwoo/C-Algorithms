@@ -159,6 +159,7 @@ void input_adjlist(node *a[], int *V, int *E) {
 }
 
 void print_adjlist(node *a[], int V) {
+	printf("Graph -> Adjacency List\n");
 	node *t;
 	for (int i = 0; i < V; i++) {
 		printf("%c", int2name(i));
@@ -175,7 +176,7 @@ void set_count_indegree(head net[], int V) {
 		count = 0;
 		for (int j = 0; j < V; j++) {
 			for (t = net[j].next; t; t = t->next)
-				if (t->vertex == j)
+				if (t->vertex == i)					// 강의자료 오타 부분 수정 부분
 					count++;
 			net[i].count = count;
 		}
@@ -183,6 +184,7 @@ void set_count_indegree(head net[], int V) {
 }
 
 void toposort(head net[], int V) {
+	printf("\nTopological Sort Result : ");
 	node *ptr;
 	init_stack();
 
@@ -205,4 +207,5 @@ void toposort(head net[], int V) {
 			}
 		}
 	}
+	printf("\n");
 }
