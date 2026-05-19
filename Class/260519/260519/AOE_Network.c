@@ -131,13 +131,6 @@ void input_adjlist(node *a[], int *V, int *E) {
 		t->weight = w;
 		t->next = a[x];
 		a[x] = t;
-
-		x = name2int(vertex[1]);
-		t = (node *)malloc(sizeof(node));
-		t->vertex = name2int(vertex[0]);
-		t->weight = w;
-		t->next = a[x];
-		a[x] = t;
 	}
 }
 
@@ -237,11 +230,13 @@ void backward_state(head net[], int V) {
 }
 
 void print_critical_activity(head net[], int V) {
+	printf("Edge   Early  Late  Late - Early  Threshold(?)\n");
 	for (int i = 0; i < V; i++) {
 		for (node *t = net[i].next; t; t = t->next) {
 			int e = earliest[i];
 			int l = latest[t->vertex] - t->weight;
-			printf("\n<%c,%c> %-4d %-4d %-4d %s", int2name(i), int2name(t->vertex), e, l, l - e, (l - e == 0) ? "YES" : "NO");
+			printf("\n<%c,%c>   %-4d   %-4d      %-4d         %s", int2name(i), int2name(t->vertex), e, l, l - e, (l - e == 0) ? "YES" : "NO");
 		}
 	}
+	printf("\n");
 }
