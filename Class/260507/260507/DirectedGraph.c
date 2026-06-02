@@ -194,15 +194,14 @@ void DFS_directed(node *a[], int V) {
 - then G[x][z] can be set to 1
 */
 
-void warshall_matrix(int a[][MAX_NODE], int V) {
+void warshall(int a[][MAX_NODE], int V) {
 	int x, y, k;
-	for (x = 0; x < V; x++) {
-		for (y = 0; y < V; y++) {
-			if (a[x][y] == 1) {
-				for (k = 0; k < V; k++) {
-					if (a[y][k] == 1)
-						a[x][k] = 1;
-				}
+
+	for (y = 0; y < V; y++) {          // y: 중간 경유 정점
+		for (x = 0; x < V; x++) {      // x: 출발 정점
+			for (k = 0; k < V; k++) {  // k: 도착 정점
+				if (a[x][y] == 1 && a[y][k] == 1)
+					a[x][k] = 1;
 			}
 		}
 	}
