@@ -178,8 +178,8 @@ void set_count_indegree(head net[], int V) {
 			for (t = net[j].next; t; t = t->next)
 				if (t->vertex == i)					// 강의자료 오타 부분 수정 부분
 					count++;
-			net[i].count = count;
 		}
+		net[i].count = count;
 	}
 }
 
