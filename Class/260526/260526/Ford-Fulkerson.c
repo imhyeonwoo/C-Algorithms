@@ -1,6 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 
 #define MAX_NODE 100
 #define SOURCE 'S'
@@ -34,7 +35,7 @@ int int2name(int i) {
 		return SOURCE;
 	if (i == 1) 
 		return SINK;
-	return i + 'A' + 2;
+	return i + 'A' - 2;
 }
 
 void init_queue() {
@@ -50,12 +51,12 @@ int queue_empty() {
 
 void put(int k) {
 	queue[rear] = k;
-	rear = ++rear % MAX_NODE;
+	rear = (rear + 1) % MAX_NODE;
 }
 
 int get() {
 	int i = queue[front];
-	front = ++front % MAX_NODE;
+	front = (front + 1) % MAX_NODE;
 	return i;
 }
 
@@ -76,9 +77,6 @@ void input_adjmatrix(int g[][MAX_NODE], int *V, int *E) {
 			g[i][j] = 0;
 	}
 
-	for (int i = 0; i < *V; i++)
-		g[i][i] = 1;
-
 	for (int i = 0; i < *E; i++) {
 		//printf("Input Two Nodes consisting of Edge -> ");
 		fscanf(fp, "%s %d", vertex, &w);
@@ -92,13 +90,13 @@ void input_adjmatrix(int g[][MAX_NODE], int *V, int *E) {
 void print_adjmatrix(int g[][MAX_NODE], int V) {
 	printf(" ");
 	for (int i = 0; i < V; i++)
-		printf("%3c", int2name(i));
+		printf("%4c", int2name(i));
 	printf("\n");
 
 	for (int i = 0; i < V; i++) {
 		printf("%c", int2name(i));
 		for (int j = 0; j < V; j++)
-			printf("%3d", g[i][j]);
+			printf("%4d", g[i][j]);
 		printf("\n");
 	}
 	printf("\n");
@@ -186,15 +184,18 @@ void network_flow(int c[][MAX_NODE], int f[][MAX_NODE], int r[][MAX_NODE], int V
 /* main function */
 int main(void) {
 	int V, E;
-	fp = fopen("capacity.txt", "rt");
+	//fp = fopen("capacity.txt", "rt");
 
-	input_adjmatrix(GM, &V, &E);
-	print_adjmatrix(GM, V);
+	fp = fopen("260528.txt", "rt");		// LectureNote_22 (260528) 수업 때 사용한 Graph
+
+	input_adjmatrix(Capacity, &V, &E);
+	fclose(fp);
+	//print_adjmatrix(Capacity, V);
 
 	network_flow(Capacity, Flow, Residual, V, SOURCE, SINK);
 
 	print_adjmatrix(Flow, V);
-	print_adjmatrix(Residual, V);
+	//print_adjmatrix(Residual, V);
 
 	return 0;
 }
