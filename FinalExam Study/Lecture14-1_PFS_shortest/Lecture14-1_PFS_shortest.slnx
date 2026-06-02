@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture14-1_PFS_shortest/Lecture14-1_PFS_shortest.vcxproj" />
+</Solution>
