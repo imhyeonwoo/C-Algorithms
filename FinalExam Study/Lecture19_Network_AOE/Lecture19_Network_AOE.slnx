@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture19_Network_AOE/Lecture19_Network_AOE.vcxproj" Id="b1b096ed-6706-4004-b58a-f420f441cbcc" />
+</Solution>
