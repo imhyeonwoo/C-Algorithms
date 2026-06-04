@@ -153,7 +153,11 @@ int strong_recur(node *g[], int i) {
 }
 
 void strong(node *g[], int V) {
-	printf("\nStrongly Connected Components\n");
+	printf("\nStrongly Connected Components (Cycles)\n");
+
+	order = 0;
+	init_stack();
+
 	for (int i = 0; i < V; i++)
 		check[i] = 0;
 
