@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture22_GraphMatching/Lecture22_GraphMatching.vcxproj" />
+</Solution>
