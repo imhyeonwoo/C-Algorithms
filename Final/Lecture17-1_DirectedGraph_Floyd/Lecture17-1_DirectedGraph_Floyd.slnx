@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture17-1_DirectedGraph_Floyd/Lecture17-1_DirectedGraph_Floyd.vcxproj" Id="8a09c36a-c703-4c05-b882-07117cf69d52" />
+</Solution>
