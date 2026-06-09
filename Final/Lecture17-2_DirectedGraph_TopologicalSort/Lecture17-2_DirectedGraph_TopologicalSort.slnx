@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture17-2_DirectedGraph_TopologicalSort/Lecture17-2_DirectedGraph_TopologicalSort.vcxproj" Id="274b37d8-9cc0-465d-b3a5-07abdf070300" />
+</Solution>
