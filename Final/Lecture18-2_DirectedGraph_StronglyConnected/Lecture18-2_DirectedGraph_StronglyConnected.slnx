@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Lecture18-2_DirectedGraph_StronglyConnected/Lecture18-2_DirectedGraph_StronglyConnected.vcxproj" />
+</Solution>
