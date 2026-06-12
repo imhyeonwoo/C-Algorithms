@@ -82,7 +82,7 @@ void input_adjlist(node *g[], int *V, int *E) {
 	fscanf(fp, "%d %d", V, E);
 
 	// initialization
-	for (int i = 0; i < V; i++)
+	for (int i = 0; i < *V; i++)
 		g[i] = NULL;
 
 	for (int i = 0; i < *E; i++) {
