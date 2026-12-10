@@ -26,3 +26,7 @@ ipch/
 
 # Executables
 *.exe
+
+# Lecture materials (not for distribution)
+LectureNote_*.pdf
+Lecture_15(Intermediate Summary).pdf
